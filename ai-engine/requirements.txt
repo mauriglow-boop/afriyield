@@ -1,0 +1,51 @@
+# ============================================================================
+# AfriYield AI Yield Engine - Phase 3 Requirements
+# ============================================================================
+
+# Core dependencies
+python-dotenv>=1.0.0              # Environment variables
+requests>=2.31.0                  # HTTP requests for APIs
+
+# Data Science & ML (Current + Future)
+numpy>=1.24.0                     # Numerical computing
+pandas>=2.0.0                     # Data frames and analysis
+scikit-learn>=1.2.0               # ML algorithms
+scipy>=1.10.0                     # Scientific computing
+
+# ML Models (Future Phase 3.2)
+xgboost>=2.0.0                    # Gradient boosting - for yield prediction
+lightgbm>=4.0.0                   # Alternative gradient boosting
+tensorflow>=2.12.0                # Deep learning framework (optional)
+
+# Blockchain Integration
+web3>=6.8.0                       # Ethereum interactions
+eth-account>=0.9.8                # Account management
+eth-keys>=0.4.0                   # Key management
+eth-typing>=3.2.0                 # Type hints
+
+# Database & Caching
+redis>=4.5.0                      # Cache and message queue
+sqlalchemy>=2.0.0                 # ORM for persistence
+psycopg2-binary>=2.9.0            # PostgreSQL driver
+
+# Testing
+pytest>=7.4.0                     # Testing framework
+pytest-asyncio>=0.21.0            # Async testing
+pytest-cov>=4.1.0                 # Coverage reporting
+pytest-mock>=3.11.0               # Mocking
+
+# Monitoring & Logging
+prometheus-client>=0.17.0         # Prometheus metrics
+python-json-logger>=2.0.0         # JSON logging
+sentry-sdk>=1.28.0                # Error tracking (optional)
+
+# API & Server (for future backend integration)
+fastapi>=0.100.0                  # Fast API framework
+uvicorn>=0.23.0                   # ASGI server
+pydantic>=2.0.0                   # Data validation
+
+# Utilities
+python-dateutil>=2.8.0            # Date utilities
+pytz>=2023.3                      # Timezone handling
+six>=1.16.0                       # Python 2/3 compatibility
+

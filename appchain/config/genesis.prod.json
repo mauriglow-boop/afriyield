@@ -1,0 +1,293 @@
+{
+  "genesis_time": "2024-01-01T00:00:00.000000000Z",
+  "chain_id": "afriyield-1",
+  "initial_height": "1",
+  "consensus_params": {
+    "block": {
+      "max_bytes": "22020096",
+      "max_gas": "-1",
+      "time_iota_ms": "1000"
+    },
+    "evidence": {
+      "max_age_num_blocks": "100000",
+      "max_age_duration": "172800000000000",
+      "max_bytes": "1048576"
+    },
+    "validator": {
+      "pub_key_types": ["ed25519"]
+    }
+  },
+  "validators": [
+    {
+      "address": "AFRIYIELD_VALIDATOR_ADDRESS",
+      "pub_key": {
+        "type": "tendermint/PubKeyEd25519",
+        "value": "AFRIYIELD_VALIDATOR_PUBKEY"
+      },
+      "power": "1000000",
+      "name": "AfriYield Validator",
+      "website": "https://afriyield.com",
+      "description": "Official AfriYield Chain Validator"
+    }
+  ],
+  "app_hash": "",
+  "app_state": {
+    "auth": {
+      "params": {
+        "max_memo_characters": "256",
+        "tx_sig_limit": "7",
+        "tx_size_cost_per_byte": "10",
+        "sig_verify_cost_ed25519": "590",
+        "sig_verify_cost_secp256k1": "1000"
+      },
+      "accounts": []
+    },
+    "bank": {
+      "params": {
+        "send_enabled": [],
+        "default_send_enabled": true
+      },
+      "balances": [],
+      "supply": [],
+      "denom_metadata": [
+        {
+          "description": "AfriYield Chain Token",
+          "denom_units": [
+            {"denom": "uayc", "exponent": 0, "aliases": ["microayc"]},
+            {"denom": "ayc", "exponent": 6, "aliases": []}
+          ],
+          "base": "uayc",
+          "display": "ayc",
+          "name": "AfriYield Chain",
+          "symbol": "AYC"
+        }
+      ]
+    },
+    "staking": {
+      "params": {
+        "unbonding_time": "1814400000000000",
+        "max_validators": 100,
+        "max_entries": 7,
+        "historical_entries": 10000,
+        "bond_denom": "uayc",
+        "min_commission_rate": "0.050000000000000000"
+      },
+      "last_total_power": "1000000",
+      "last_validator_powers": [
+        {
+          "address": "AFRIYIELD_VALIDATOR_ADDRESS",
+          "power": "1000000"
+        }
+      ],
+      "validators": [
+        {
+          "operator_address": "AFRIYIELD_VALIDATOR_ADDRESS",
+          "consensus_pubkey": {
+            "type": "tendermint/PubKeyEd25519",
+            "value": "AFRIYIELD_VALIDATOR_PUBKEY"
+          },
+          "jailed": false,
+          "status": "BOND_STATUS_BONDED",
+          "tokens": "1000000000000",
+          "delegator_shares": "1000000000000.000000000000000000",
+          "description": {
+            "moniker": "AfriYield Validator",
+            "identity": "",
+            "website": "https://afriyield.com",
+            "security_contact": "security@afriyield.com",
+            "details": "Official validator for the AfriYield DeFi platform"
+          },
+          "unbonding_height": "0",
+          "unbonding_time": "1970-01-01T00:00:00Z",
+          "commission": {
+            "commission_rates": {
+              "rate": "0.100000000000000000",
+              "max_rate": "0.200000000000000000",
+              "max_change_rate": "0.010000000000000000"
+            },
+            "update_time": "2024-01-01T00:00:00.000000000Z"
+          },
+          "min_self_delegation": "1000000"
+        }
+      ],
+      "delegations": [
+        {
+          "delegator_address": "AFRIYIELD_VALIDATOR_ADDRESS",
+          "validator_address": "AFRIYIELD_VALIDATOR_ADDRESS",
+          "shares": "1000000000000.000000000000000000"
+        }
+      ],
+      "unbonding_delegations": [],
+      "redelegations": [],
+      "exported": false
+    },
+    "gov": {
+      "starting_proposal_id": "1",
+      "deposits": null,
+      "votes": null,
+      "proposals": null,
+      "deposit_params": {
+        "min_deposit": [
+          {
+            "denom": "uayc",
+            "amount": "10000000"
+          }
+        ],
+        "max_deposit_period": "172800000000000"
+      },
+      "voting_params": {
+        "voting_period": "172800000000000"
+      },
+      "tally_params": {
+        "quorum": "0.334000000000000000",
+        "threshold": "0.500000000000000000",
+        "veto_threshold": "0.334000000000000000"
+      }
+    },
+    "distribution": {
+      "params": {
+        "community_tax": "0.020000000000000000",
+        "base_proposer_reward": "0.010000000000000000",
+        "bonus_proposer_reward": "0.040000000000000000",
+        "withdraw_addr_enabled": true
+      },
+      "fee_pool": {
+        "community_pool": []
+      },
+      "delegator_withdraw_infos": [],
+      "previous_proposer": "",
+      "outstanding_rewards": [],
+      "validator_accumulated_commissions": [],
+      "validator_historical_rewards": [],
+      "validator_current_rewards": [],
+      "delegator_starting_infos": [],
+      "validator_slash_events": []
+    },
+    "slashing": {
+      "params": {
+        "signed_blocks_window": "10000",
+        "min_signed_per_window": "0.050000000000000000",
+        "downtime_jail_duration": "600000000000",
+        "slash_fraction_double_sign": "0.050000000000000000",
+        "slash_fraction_downtime": "0.010000000000000000"
+      },
+      "signing_infos": [],
+      "missed_blocks": []
+    },
+    "mint": {
+      "minter": {
+        "inflation": "0.130000000000000000",
+        "annual_provisions": "0.000000000000000000"
+      },
+      "params": {
+        "mint_denom": "uayc",
+        "inflation_rate_change": "0.130000000000000000",
+        "inflation_max": "0.200000000000000000",
+        "inflation_min": "0.070000000000000000",
+        "goal_bonded": "0.670000000000000000",
+        "blocks_per_year": "6311520"
+      }
+    },
+    "crisis": {
+      "constant_fee": {
+        "denom": "uayc",
+        "amount": "1000"
+      }
+    },
+    "genutil": {
+      "gen_txs": [
+        {
+          "body": {
+            "messages": [
+              {
+                "@type": "/cosmos.staking.v1beta1.MsgCreateValidator",
+                "description": {
+                  "moniker": "AfriYield Validator",
+                  "identity": "",
+                  "website": "https://afriyield.com",
+                  "security_contact": "security@afriyield.com",
+                  "details": "Official validator for the AfriYield DeFi platform"
+                },
+                "commission": {
+                  "rate": "0.100000000000000000",
+                  "max_rate": "0.200000000000000000",
+                  "max_change_rate": "0.010000000000000000"
+                },
+                "min_self_delegation": "1000000",
+                "delegator_address": "AFRIYIELD_VALIDATOR_ADDRESS",
+                "validator_address": "AFRIYIELD_VALIDATOR_ADDRESS",
+                "pubkey": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "AFRIYIELD_VALIDATOR_PUBKEY_BASE64"
+                },
+                "value": {
+                  "denom": "uayc",
+                  "amount": "1000000000000"
+                }
+              }
+            ],
+            "memo": "afriyield-validator",
+            "timeout_height": "0",
+            "extension_options": [],
+            "non_critical_extension_options": []
+          },
+          "auth_info": {
+            "signer_infos": [
+              {
+                "public_key": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "AFRIYIELD_VALIDATOR_PUBKEY_BASE64"
+                },
+                "mode_info": {
+                  "single": {
+                    "mode": "SIGN_MODE_DIRECT"
+                  }
+                },
+                "sequence": "0"
+              }
+            ],
+            "fee": {
+              "amount": [],
+              "gas_limit": "200000",
+              "payer": "",
+              "granter": ""
+            }
+          },
+          "signatures": [
+            "VALIDATOR_SIGNATURE"
+          ]
+        }
+      ]
+    },
+    "ibc": {
+      "client_genesis": {
+        "clients": [],
+        "clients_consensus": [],
+        "clients_metadata": [],
+        "params": {
+          "allowed_clients": ["06-solomachine", "07-tendermint"]
+        },
+        "create_localhost": false,
+        "next_client_sequence": "0"
+      },
+      "connection_genesis": {
+        "connections": [],
+        "client_connection_paths": [],
+        "next_connection_sequence": "0",
+        "params": {
+          "max_expected_time_per_block": "30000000000"
+        }
+      },
+      "channel_genesis": {
+        "channels": [],
+        "acknowledgements": [],
+        "commitments": [],
+        "receipts": [],
+        "send_sequences": [],
+        "recv_sequences": [],
+        "ack_sequences": [],
+        "next_channel_sequence": "0"
+      }
+    }
+  }
+}

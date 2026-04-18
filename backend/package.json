@@ -1,0 +1,14 @@
+{
+  "name": "afriyield-backend",
+  "version": "0.1.0",
+  "description": "AfriYield Chain Backend API",
+  "scripts": {
+    "dev": "python manage.py runserver",
+    "migrate": "python manage.py migrate",
+    "test": "pytest",
+    "coverage": "pytest --cov=app .",
+    "start": "gunicorn config.wsgi -b 0.0.0.0:8000"
+  },
+  "keywords": ["django", "rest", "api", "defi"],
+  "author": "AfriYield Team"
+}

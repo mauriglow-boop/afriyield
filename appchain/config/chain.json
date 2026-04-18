@@ -1,0 +1,145 @@
+{
+  "chain": {
+    "chainId": "afriyield-1",
+    "chainName": "AfriYield Chain",
+    "description": "Global Yield Infrastructure - EVM Compatible Appchain on Initia",
+    "prettyName": "🏆 AfriYield Chain",
+    "keywords": [
+      "defi",
+      "yield",
+      "lido",
+      "m-pesa",
+      "africa",
+      "appchain",
+      "initia",
+      "evm"
+    ]
+  },
+  "node": {
+    "nodeId": "afriyield-1",
+    "moniker": "AfriYield Validator",
+    "keyringBackend": "test",
+    "keyAlgorithm": "secp256k1"
+  },
+  "network": {
+    "rpc": "http://localhost:26657",
+    "rest": "http://localhost:1317",
+    "grpc": "localhost:9090",
+    "wsAddress": "ws://localhost:26657/websocket",
+    "p2pAddress": "localhost:26656",
+    "maxOpenConnections": 900,
+    "maxSubscriptionClients": 100
+  },
+  "consensus": {
+    "timeoutPropose": "3s",
+    "timeoutProposeDelta": "500ms",
+    "timeoutPrevote": "1s",
+    "timeoutPrevoteDelta": "500ms",
+    "timeoutPrecommit": "1s",
+    "timeoutPrecommitDelta": "500ms",
+    "timeoutCommit": "1s",
+    "skipTimeoutCommit": false
+  },
+  "gas": {
+    "gasPrice": {
+      "denom": "uayc",
+      "amount": "0.01"
+    },
+    "gasAdjustment": 1.2,
+    "maxGas": 200000,
+    "minGas": 0
+  },
+  "staking": {
+    "bondDenom": "uayc",
+    "minCommissionRate": "0",
+    "maxCommissionRate": "0.2",
+    "maxChangeRate": "0.01",
+    "unbondingTime": "1814400s"
+  },
+  "mint": {
+    "mintDenom": "uayc",
+    "inflationRateChange": "0.13",
+    "inflationMax": "0.20",
+    "inflationMin": "0.07",
+    "goalBonded": "0.67"
+  },
+  "distribution": {
+    "communityTax": "0.02",
+    "baseProposerReward": "0.01",
+    "bonusProposerReward": "0.04",
+    "withdrawAddrEnabled": true
+  },
+  "governance": {
+    "votingPeriod": "604800s",
+    "maxDepositPeriod": "604800s",
+    "minDeposit": [
+      {
+        "denom": "uayc",
+        "amount": "10000000"
+      }
+    ],
+    "quorum": "0.334",
+    "threshold": "0.5",
+    "vetoThreshold": "0.334"
+  },
+  "auth": {
+    "maxMemoCharacters": 256,
+    "txSigLimit": 7,
+    "txCostPerByte": 10
+  },
+  "bank": {
+    "defaultSendEnabled": true,
+    "sendEnabled": [
+      {
+        "denom": "uayc",
+        "enabled": true
+      }
+    ]
+  },
+  "evidence": {
+    "maxEvidenceAge": "1814400s",
+    "maxValidators": 100,
+    "maxAgeNumBlocks": 100000
+  },
+  "slashing": {
+    "signedBlocksWindow": 100,
+    "minSignedPerWindow": "0.5",
+    "downtime_jail_duration": "600s",
+    "slash_fraction_double_sign": "0.05",
+    "slash_fraction_downtime": "0.0001"
+  },
+  "vm": {
+    "type": "evm",
+    "evmChainId": 201325,
+    "rpcGasLimit": 30000000,
+    "gasPrice": "100000000000",
+    "websocket": {
+      "enabled": true,
+      "address": "0.0.0.0:8546",
+      "api": [
+        "web3",
+        "eth",
+        "net",
+        "personal"
+      ]
+    },
+    "enableJsonRpc": true,
+    "enableWs": true
+  },
+  "bridge": {
+    "enabled": true,
+    "ethereumRPC": "http://localhost:8545",
+    "contractAddress": "0x0000000000000000000000000000000000000000",
+    "confirmationBlocks": 12,
+    "gasLimit": 300000
+  },
+  "ibc": {
+    "enabled": true,
+    "allowedChannels": [
+      "transfer",
+      "ica"
+    ],
+    "relayerEnabled": true,
+    "connectionTimeoutHeight": 100000
+  }
+}

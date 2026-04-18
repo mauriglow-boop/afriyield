@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.Python
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+build/
+dist/
+*.out
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# Contracts
+artifacts/
+cache/
+
+# Backend
+db.sqlite3
+migrations/
+
+# Keys and secrets
+*.key
+*.pem
+.secret
+
+# Temporary files
+tmp/
+temp/
+
+# Markdown files (except README.md)
+*.md
+!README.md

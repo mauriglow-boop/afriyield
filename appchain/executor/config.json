@@ -1,0 +1,74 @@
+{
+  "executor": {
+    "name": "AfriYield Executor",
+    "version": "1.0.0",
+    "description": "OPinit Executor for AfriYield Chain with EVM support"
+  },
+  "chain": {
+    "chainId": "afriyield-1",
+    "evmChainId": 201325,
+    "rpc": "http://localhost:26657",
+    "evmRpc": "http://localhost:8545"
+  },
+  "contracts": {
+    "vault": {
+      "name": "Vault",
+      "description": "Main yield vault contract",
+      "address": "0x0000000000000000000000000000000000000001"
+    },
+    "yieldRouter": {
+      "name": "YieldRouter",
+      "description": "Yield routing logic contract",
+      "address": "0x0000000000000000000000000000000000000002"
+    },
+    "lidoGateway": {
+      "name": "LidoGateway",
+      "description": "Lido integration gateway",
+      "address": "0x0000000000000000000000000000000000000003"
+    }
+  },
+  "execution": {
+    "gasLimit": 30000000,
+    "gasPrice": "100000000000",
+    "priorityFee": "2000000000",
+    "timeout": 30000,
+    "retries": 3,
+    "retryDelay": 1000
+  },
+  "evm": {
+    "enabled": true,
+    "version": "london",
+    "supportedChains": [
+      "ethereum",
+      "polygon",
+      "arbitrum",
+      "optimism",
+      "base"
+    ],
+    "bridging": {
+      "enabled": true,
+      "contracts": {
+        "bridge": "0x0000000000000000000000000000000000000004",
+        "token": "0x0000000000000000000000000000000000000005"
+      }
+    }
+  },
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "output": "stdout",
+    "file": {
+      "enabled": true,
+      "path": "./logs/executor.log",
+      "maxSize": "100MB",
+      "maxAge": 7,
+      "compress": true
+    }
+  },
+  "monitoring": {
+    "enabled": true,
+    "prometheusPort": 9090,
+    "metricsPath": "/metrics",
+    "healthCheckInterval": 30000
+  }
+}

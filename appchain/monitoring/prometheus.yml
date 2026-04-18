@@ -1,0 +1,98 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+  external_labels:
+    monitor: 'AfriYield Chain'
+    environment: 'production'
+
+rule_files:
+  - "alert_rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - alertmanager:9093
+
+scrape_configs:
+  # AfriYield Appchain Node
+  - job_name: 'afriyield-appchain'
+    static_configs:
+      - targets: ['initia-node:26660']
+        labels:
+          instance: 'mainnet'
+          environment: 'production'
+    scrape_interval: 5s
+    metrics_path: '/metrics'
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        regex: '([^:]+):.*'
+        replacement: '${1}'
+
+  # Tendermint RPC metrics
+  - job_name: 'tendermint-rpc'
+    static_configs:
+      - targets: ['initia-node:26657']
+        labels:
+          environment: 'production'
+    scrape_interval: 10s
+    metrics_path: '/metrics?format=prometheus'
+    params:
+      format: ['prometheus']
+
+  # Node Exporter (System metrics)
+  - job_name: 'afriyield-node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+        labels:
+          environment: 'production'
+    scrape_interval: 30s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        regex: '([^:]+):.*'
+        replacement: '${1}'
+
+  # Backend API (when deployed)
+  - job_name: 'afriyield-backend'
+    static_configs:
+      - targets: ['backend:8000']
+        labels:
+          environment: 'production'
+    scrape_interval: 15s
+    metrics_path: '/metrics'
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        regex: '([^:]+):.*'
+        replacement: '${1}'
+
+  # AI Engine (when deployed)
+  - job_name: 'afriyield-ai-engine'
+    static_configs:
+      - targets: ['ai-engine:8001']
+        labels:
+          environment: 'production'
+    scrape_interval: 30s
+    metrics_path: '/metrics'
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        regex: '([^:]+):.*'
+        replacement: '${1}'
+
+  # Relayer Service
+  - job_name: 'afriyield-relayer'
+    static_configs:
+      - targets: ['relayer:9092']
+        labels:
+          environment: 'production'
+    scrape_interval: 30s
+    metrics_path: '/metrics'
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        regex: '([^:]+):.*'
+        replacement: '${1}'

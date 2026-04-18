@@ -1,0 +1,118 @@
+{
+  "global": {
+    "log_level": "info"
+  },
+  "mode": {
+    "clients": {
+      "enabled": true,
+      "refresh": true,
+      "misbehaviour": true
+    },
+    "connections": {
+      "enabled": true
+    },
+    "channels": {
+      "enabled": true
+    },
+    "packets": {
+      "enabled": true,
+      "clear_interval": 100,
+      "clear_on_start": true,
+      "tx_confirmation": true
+    }
+  },
+  "rest": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 3000
+  },
+  "telemetry": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 8000
+  },
+  "chains": [
+    {
+      "id": "afriyield-1",
+      "type": "CosmosSdk",
+      "rpc_addr": "http://127.0.0.1:26657",
+      "grpc_addr": "http://127.0.0.1:9090",
+      "event_source": {
+        "mode": "push",
+        "url": "ws://127.0.0.1:26657/websocket",
+        "batch_delay": "500ms"
+      },
+      "account_prefix": "cosmos",
+      "clock_drift": "5s",
+      "max_msg_num": 20,
+      "max_tx_size": 2097152,
+      "max_grpc_decoding_size": 33554432,
+      "trusting_period": "336h",
+      "trust_threshold": {
+        "numerator": 1,
+        "denominator": 3
+      },
+      "gas_price": {
+        "price": 0.01,
+        "denom": "uayc"
+      },
+      "gas_multiplier": 1.1,
+      "max_gas": 4000000,
+      "address_type": {
+        "derivation": "cosmos"
+      }
+    },
+    {
+      "id": "cosmoshub-4",
+      "type": "CosmosSdk",
+      "rpc_addr": "https://rpc.cosmos.network:443",
+      "grpc_addr": "grpc.cosmos.network:9090",
+      "event_source": {
+        "mode": "push",
+        "url": "wss://rpc.cosmos.network:443/websocket",
+        "batch_delay": "500ms"
+      },
+      "account_prefix": "cosmos",
+      "clock_drift": "5s",
+      "max_msg_num": 20,
+      "max_tx_size": 2097152,
+      "max_grpc_decoding_size": 33554432,
+      "trusting_period": "336h",
+      "trust_threshold": {
+        "numerator": 1,
+        "denominator": 3
+      },
+      "gas_price": {
+        "price": 0.01,
+        "denom": "uatom"
+      },
+      "gas_multiplier": 1.1,
+      "max_gas": 4000000,
+      "address_type": {
+        "derivation": "cosmos"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "src": {
+        "chain_id": "afriyield-1",
+        "client_id": "07-tendermint-0",
+        "connection_id": "connection-0"
+      },
+      "dst": {
+        "chain_id": "cosmoshub-4",
+        "client_id": "07-tendermint-0",
+        "connection_id": "connection-0"
+      },
+      "src_port_id": "transfer",
+      "dst_port_id": "transfer",
+      "ordering": "UNORDERED",
+      "version": "ics20-1",
+      "tags": {
+        "policy": "allow",
+        "metrics_enabled": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@afriyield/contracts",
+  "version": "0.1.0",
+  "description": "AfriYield Chain Smart Contracts",
+  "scripts": {
+    "compile": "forge build",
+    "test": "forge test",
+    "coverage": "forge coverage",
+    "deploy:local": "forge script scripts/Deploy.s.sol --rpc-url http://localhost:8545 --broadcast",
+    "deploy:testnet": "forge script scripts/Deploy.s.sol --rpc-url $TESTNET_RPC --private-key $PRIVATE_KEY --broadcast",
+    "verify": "forge verify-contract"
+  },
+  "devDependencies": {
+    "forge-std": "github:foundry-rs/forge-std"
+  },
+  "keywords": [
+    "solidity",
+    "defi",
+    "yield",
+    "vault"
+  ]
+}

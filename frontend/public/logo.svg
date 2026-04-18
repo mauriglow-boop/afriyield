@@ -1,0 +1,26 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradientBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7BC043"/>
+      <stop offset="100%" stop-color="#D4A900"/>
+    </linearGradient>
+    <linearGradient id="gradientLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#7BC043"/>
+    </linearGradient>
+    <linearGradient id="gradientArrow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4A900"/>
+      <stop offset="100%" stop-color="#FFC107"/>
+    </linearGradient>
+  </defs>
+  <path d="M50 30 Q100 10 150 50" stroke="url(#gradientBorder)" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="M50 170 Q100 190 150 150" stroke="url(#gradientBorder)" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <ellipse cx="60" cy="120" rx="20" ry="35" fill="url(#gradientLeaf)" transform="rotate(-35 60 120)" opacity="0.9"/>
+  <ellipse cx="140" cy="80" rx="18" ry="32" fill="url(#gradientLeaf)" transform="rotate(35 140 80)" opacity="0.8"/>
+  <rect x="65" y="110" width="12" height="35" fill="#FFC107" rx="2"/>
+  <rect x="85" y="95" width="12" height="50" fill="#FFD54F" rx="2"/>
+  <rect x="105" y="75" width="12" height="70" fill="#FFC107" rx="2"/>
+  <line x1="140" y1="120" x2="155" y2="85" stroke="url(#gradientArrow)" stroke-width="6" stroke-linecap="round"/>
+  <line x1="155" y1="85" x2="147" y2="98" stroke="url(#gradientArrow)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="155" y1="85" x2="170" y2="93" stroke="url(#gradientArrow)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

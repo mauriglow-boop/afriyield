@@ -1,0 +1,237 @@
+groups:
+  - name: afriyield_appchain_alerts
+    rules:
+      # Appchain Node Alerts
+      - alert: AppchainNodeDown
+        expr: up{job="afriyield-appchain"} == 0
+        for: 5m
+        labels:
+          severity: critical
+          service: appchain
+        annotations:
+          summary: "Appchain node is down"
+          description: "AfriYield appchain node has been down for more than 5 minutes"
+          runbook_url: "https://docs.afriyield.com/runbooks/appchain-node-down"
+
+      - alert: AppchainNodeRestarting
+        expr: increase(process_start_time_seconds{job="afriyield-appchain"}[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+          service: appchain
+        annotations:
+          summary: "Appchain node restarted"
+          description: "AfriYield appchain node has restarted in the last 5 minutes"
+
+      - alert: AppchainHighCPU
+        expr: rate(process_cpu_user_seconds_total{job="afriyield-appchain"}[5m]) > 0.8
+        for: 10m
+        labels:
+          severity: warning
+          service: appchain
+        annotations:
+          summary: "High CPU usage on appchain node"
+          description: "CPU usage is above 80% for 10 minutes"
+
+      - alert: AppchainHighMemory
+        expr: process_resident_memory_bytes{job="afriyield-appchain"} / process_virtual_memory_max_bytes > 0.9
+        for: 5m
+        labels:
+          severity: warning
+          service: appchain
+        annotations:
+          summary: "High memory usage on appchain node"
+          description: "Memory usage is above 90%"
+
+      - alert: AppchainDiskSpaceLow
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes) < 0.1
+        for: 5m
+        labels:
+          severity: critical
+          service: appchain
+        annotations:
+          summary: "Low disk space on appchain node"
+          description: "Available disk space is below 10%"
+
+      # Network Alerts
+      - alert: AppchainNetworkLatencyHigh
+        expr: histogram_quantile(0.95, rate(tendermint_p2p_peer_ping_duration_seconds[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+          service: appchain
+        annotations:
+          summary: "High network latency"
+          description: "95th percentile peer ping latency is above 1 second"
+
+      - alert: AppchainPeersLow
+        expr: tendermint_p2p_peers < 3
+        for: 5m
+        labels:
+          severity: warning
+          service: appchain
+        annotations:
+          summary: "Low peer count"
+          description: "Appchain node has fewer than 3 peers"
+
+      # Consensus Alerts
+      - alert: AppchainMissingBlocks
+        expr: increase(tendermint_consensus_validator_missed_blocks_total[10m]) > 5
+        for: 5m
+        labels:
+          severity: critical
+          service: appchain
+        annotations:
+          summary: "Validator missing blocks"
+          description: "Validator has missed more than 5 blocks in the last 10 minutes"
+
+      - alert: AppchainValidatorJailed
+        expr: tendermint_consensus_validator_power == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: appchain
+        annotations:
+          summary: "Validator is jailed"
+          description: "Validator has been jailed and has no voting power"
+
+  - name: afriyield_system_alerts
+    rules:
+      # System Resource Alerts
+      - alert: SystemCPUHigh
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 90
+        for: 10m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "High system CPU usage"
+          description: "System CPU usage is above 90% for 10 minutes"
+
+      - alert: SystemMemoryHigh
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "High system memory usage"
+          description: "System memory usage is above 90%"
+
+      - alert: SystemDiskSpaceLow
+        expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) * 100 < 10
+        for: 5m
+        labels:
+          severity: critical
+          service: system
+        annotations:
+          summary: "Low disk space"
+          description: "Available disk space is below 10%"
+
+      - alert: SystemLoadHigh
+        expr: node_load5 > 8
+        for: 10m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "High system load"
+          description: "System load average (5m) is above 8"
+
+  - name: afriyield_service_alerts
+    rules:
+      # Backend Service Alerts
+      - alert: BackendServiceDown
+        expr: up{job="afriyield-backend"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          service: backend
+        annotations:
+          summary: "Backend service is down"
+          description: "AfriYield backend API is not responding"
+
+      - alert: BackendHighErrorRate
+        expr: rate(http_requests_total{job="afriyield-backend", status=~"5.."}[5m]) / rate(http_requests_total{job="afriyield-backend"}[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          service: backend
+        annotations:
+          summary: "High backend error rate"
+          description: "Backend error rate is above 5% for 5 minutes"
+
+      - alert: BackendHighLatency
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds{job="afriyield-backend"}[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+          service: backend
+        annotations:
+          summary: "High backend latency"
+          description: "95th percentile backend response time is above 2 seconds"
+
+      # AI Engine Alerts
+      - alert: AIEngineDown
+        expr: up{job="afriyield-ai-engine"} == 0
+        for: 5m
+        labels:
+          severity: warning
+          service: ai-engine
+        annotations:
+          summary: "AI Engine is down"
+          description: "AfriYield AI engine service is not responding"
+
+      - alert: AIEngineHighLatency
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds{job="afriyield-ai-engine"}[5m])) > 5
+        for: 5m
+        labels:
+          severity: warning
+          service: ai-engine
+        annotations:
+          summary: "High AI engine latency"
+          description: "95th percentile AI engine response time is above 5 seconds"
+
+      # Relayer Alerts
+      - alert: RelayerDown
+        expr: up{job="afriyield-relayer"} == 0
+        for: 10m
+        labels:
+          severity: warning
+          service: relayer
+        annotations:
+          summary: "Relayer service is down"
+          description: "IBC relayer service has been down for 10 minutes"
+
+  - name: afriyield_business_alerts
+    rules:
+      # Business Logic Alerts
+      - alert: LowActiveUsers
+        expr: afriyield_active_users < 10
+        for: 1h
+        labels:
+          severity: info
+          service: business
+        annotations:
+          summary: "Low active users"
+          description: "Active user count is below 10 for 1 hour"
+
+      - alert: HighTransactionVolume
+        expr: rate(afriyield_transactions_total[5m]) > 100
+        for: 5m
+        labels:
+          severity: info
+          service: business
+        annotations:
+          summary: "High transaction volume"
+          description: "Transaction rate is above 100 per minute"
+
+      - alert: ProtocolTVLDrop
+        expr: (afriyield_protocol_tvl - afriyield_protocol_tvl offset 1h) / afriyield_protocol_tvl offset 1h < -0.1
+        for: 30m
+        labels:
+          severity: warning
+          service: business
+        annotations:
+          summary: "TVL drop detected"
+          description: "Protocol TVL has dropped by more than 10% in the last hour"

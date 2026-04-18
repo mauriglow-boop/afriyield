@@ -1,0 +1,61 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+
+{% block content %}
+  <div class="dashboard-module">
+    <div class="module"> 
+      <h1>{% trans "Analytics Overview" %}</h1>
+    </div>
+    <div class="dashboard-cards" style="display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+      {% for item in analytics_summary %}
+        <div class="module small" style="flex:1 1 220px; padding:1rem; background:#fff; border:1px solid #ddd; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,.08);">
+          <h3 style="margin:0 0 .5rem; font-size:1rem; color:#333;">{{ item.label }}</h3>
+          <p style="margin:0; font-size:1.7rem; font-weight:700; color:#111;">{{ item.value|default:"—" }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="module" style="background:#fff; border:1px solid #ddd; border-radius:6px; padding:1rem; margin-bottom:1.5rem;">
+      <h2>{% trans "Protocol Comparison" %}</h2>
+      <table class="widefat" style="width:100%; border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th>{% trans "Protocol" %}</th>
+            <th>{% trans "APY" %}</th>
+            <th>{% trans "TVL" %}</th>
+            <th>{% trans "Risk Level" %}</th>
+            <th>{% trans "Risk Score" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for protocol in protocols %}
+            <tr style="border-top:1px solid #eee;">
+              <td>{{ protocol.name }}</td>
+              <td>{{ protocol.apy }}%</td>
+              <td>${{ protocol.tvl|floatformat:2 }}</td>
+              <td>{{ protocol.risk_level }}</td>
+              <td>{{ protocol.risk_score }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5">{% trans "No protocol analytics available." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if analytics_snapshot %}
+      <div class="module" style="background:#fff; border:1px solid #ddd; border-radius:6px; padding:1rem;">
+        <h2>{% trans "Latest Snapshot" %}</h2>
+        <p><strong>{% trans "Snapshot Type" %}:</strong> {{ analytics_snapshot.snapshot_type }}</p>
+        <p><strong>{% trans "Date" %}:</strong> {{ analytics_snapshot.snapshot_date }}</p>
+        <p><strong>{% trans "Total TVL" %}:</strong> ${{ analytics_snapshot.total_tvl|default:"—" }}</p>
+        <p><strong>{% trans "Total Users" %}:</strong> {{ analytics_snapshot.total_users }}</p>
+        <p><strong>{% trans "Total Transactions" %}:</strong> {{ analytics_snapshot.total_transactions }}</p>
+        <p><strong>{% trans "Average APY" %}:</strong> {{ analytics_snapshot.average_apy|default:"—" }}%</p>
+        <p><strong>{% trans "Total Yield Distributed" %}:</strong> ${{ analytics_snapshot.total_yield_distributed|default:"—" }}</p>
+      </div>
+    {% endif %}
+  </div>
+
+  {{ block.super }}
+{% endblock %}

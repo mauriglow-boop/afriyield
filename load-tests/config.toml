@@ -1,0 +1,156 @@
+# AfriYield Load Testing Configuration
+# This file contains configuration settings for load testing
+
+# Environment Configuration
+[environment]
+# Base URLs for different environments
+development_base_url = "http://localhost:8000"
+development_frontend_url = "http://localhost:3000"
+staging_base_url = "https://staging-api.afriyield.com"
+staging_frontend_url = "https://staging.afriyield.com"
+production_base_url = "https://api.afriyield.com"
+production_frontend_url = "https://app.afriyield.com"
+
+# Blockchain RPC endpoints
+mainnet_rpc_url = "https://mainnet.infura.io/v3/YOUR_INFURA_KEY"
+testnet_rpc_url = "https://goerli.infura.io/v3/YOUR_INFURA_KEY"
+local_rpc_url = "http://localhost:8545"
+
+# Load Test Configuration
+[load_test]
+# Default environment
+default_environment = "development"
+
+# Test duration settings (in minutes)
+warmup_duration = 2
+test_duration = 5
+cooldown_duration = 2
+
+# User load settings
+min_users = 10
+max_users = 200
+user_ramp_up_steps = 4
+
+# Performance thresholds
+api_response_time_p95 = 500  # milliseconds
+api_error_rate = 0.1  # 10%
+frontend_load_time_p95 = 800  # milliseconds
+frontend_error_rate = 0.05  # 5%
+blockchain_tx_time_p95 = 1500  # milliseconds
+blockchain_error_rate = 0.1  # 10%
+
+# Test Data Configuration
+[test_data]
+# User credentials for authentication tests
+test_users = [
+    {username: "loadtest1", password: "password123"},
+    {username: "loadtest2", password: "password123"},
+    {username: "loadtest3", password: "password123"},
+    {username: "loadtest4", password: "password123"},
+    {username: "loadtest5", password: "password123"}
+]
+
+# Staking amounts for transaction tests
+staking_amounts = [100, 250, 500, 1000, 2500]
+
+# Protocol selection for staking tests
+protocols = ["lido", "aave", "uniswap", "afri_yield"]
+
+# Contract addresses (update with actual deployed addresses)
+[contracts]
+vault_address = "0x1234567890123456789012345678901234567890"
+staking_pool_address = "0x0987654321098765432109876543210987654321"
+governance_address = "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd"
+token_address = "0xfedcba987654321fedcba987654321fedcba98765"
+
+# Monitoring Configuration
+[monitoring]
+# Metrics to collect
+enabled_metrics = [
+    "http_req_duration",
+    "http_req_failed",
+    "data_sent",
+    "data_received",
+    "page_load_time",
+    "transaction_time",
+    "gas_used"
+]
+
+# Alert thresholds
+alert_on_high_error_rate = true
+alert_on_slow_responses = true
+high_error_rate_threshold = 0.15  # 15%
+slow_response_threshold = 1000  # milliseconds
+
+# Reporting Configuration
+[reporting]
+# Report formats
+output_formats = ["json", "html", "markdown"]
+
+# Report sections
+include_summary = true
+include_detailed_metrics = true
+include_recommendations = true
+include_charts = true
+
+# Result retention
+keep_results_days = 30
+compress_old_results = true
+
+# Notification settings
+[notifications]
+# Slack webhook for alerts (optional)
+slack_webhook_url = ""
+
+# Email notifications
+email_enabled = false
+email_recipients = []
+email_smtp_server = ""
+
+# CI/CD Integration
+[ci_cd]
+# GitHub Actions settings
+github_actions_enabled = true
+upload_artifacts = true
+fail_on_performance_regression = true
+
+# Performance baseline comparison
+baseline_comparison_enabled = true
+baseline_file = "load-tests/baseline_metrics.json"
+
+# Test Execution Settings
+[execution]
+# Parallel execution
+run_tests_in_parallel = false
+max_parallel_tests = 3
+
+# Retry settings
+retry_failed_tests = true
+max_retries = 2
+retry_delay_seconds = 30
+
+# Timeout settings
+test_timeout_minutes = 30
+individual_test_timeout_minutes = 10
+
+# Resource monitoring
+[resources]
+# System resource monitoring
+monitor_system_resources = true
+cpu_threshold = 80  # percent
+memory_threshold = 85  # percent
+disk_threshold = 90  # percent
+
+# Application monitoring
+monitor_application_logs = true
+log_error_patterns = [
+    "ERROR",
+    "Exception",
+    "Failed",
+    "Timeout"
+]
+
+# Database monitoring
+monitor_database = true
+db_connection_pool_size = 20
+db_slow_query_threshold = 1000  # milliseconds
